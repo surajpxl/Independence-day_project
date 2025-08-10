@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+
+body {
+  @apply bg-gradient-to-b from-saffron via-white to-green min-h-screen flex items-center justify-center text-center;
+}

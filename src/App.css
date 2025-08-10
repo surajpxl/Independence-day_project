@@ -1,0 +1,104 @@
+/* FIREWORK BURSTS */
+.firework-burst {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  animation: fireworkFade 1s ease-out forwards;
+}
+.burst-particle {
+  position: absolute;
+  width: 4px;
+  height: 12px;
+  border-radius: 50%;
+}
+@keyframes fireworkFade {
+  0% { transform: scale(0); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.5); opacity: 0; }
+}
+
+/* BALLOON FLOATING */
+.balloon {
+  width: 30px;
+  height: 40px;
+  background-color: rgba(255,255,255,0.7);
+  border-radius: 50% 50% 50% 50%;
+  position: absolute;
+  bottom: -50px;
+  animation: floatUp 8s linear infinite;
+}
+.balloon::after {
+  content: "";
+  width: 2px;
+  height: 20px;
+  background: white;
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  transform: translateX(-50%);
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+}
+
+/* FLAG WAVING ON POLE */
+.flag-container {
+  width: 300px;
+  animation: wave 2s infinite ease-in-out;
+  transform-origin: left center;
+}
+.flag-stripe {
+  height: 60px;
+}
+@keyframes wave {
+  0% { transform: rotate(0deg) skewX(0deg); }
+  50% { transform: rotate(1deg) skewX(2deg); }
+  100% { transform: rotate(0deg) skewX(0deg); }
+}
+
+/* SLOW SPIN */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 6s linear infinite;
+}
+/* TEXT FADE-IN AND SLIDE-UP ANIMATION */
+@keyframes text-slide-in {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-text-in {
+  animation: text-slide-in 1s ease-out forwards;
+}
+/* Tricolor gradient for text */
+.tricolor-text {
+  background: linear-gradient(to right, #FF9933, rgb(89, 89, 192), #3af12a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Slide from left animation */
+@keyframes slideInLeft {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.slide-in {
+  animation: slideInLeft 2s ease-out forwards;
+}
